@@ -39,7 +39,29 @@ SOC monitoring & alert triage · log analysis · detection engineering · MITRE 
 
 ## How to explore
 
-Start with any project repository: its README has a quickstart, architecture diagram, reproducible demo command, test instructions, and links to design/security/limitations docs plus real evidence (test output, demo transcripts, generated reports).
+For each project: clone the repository, create a Python 3.11 environment, install `requirements.txt`, then run its documented demo and tests — every README has the exact commands, architecture diagram, design/security/limitations docs, and real evidence (test output, demo transcripts, generated reports). Suggested path:
+
+1. **Start with P01** (SOC dashboard screenshot in its README) or **P02** (pure CLI, runs anywhere) for a five-minute evaluation.
+2. **P04** if you want to inspect the live GitHub Actions security pipeline (Screenshots/evidence in-repo; CI badge on its README).
+3. **P03** for the forensic case-report screenshot and chain-of-custody walkthrough.
+
+Web projects (P05–P10) require the three `<PREFIX>_PASSWORD` environment variables from their `.env.example` before first start (no default credentials by design); their demos inject isolated lab credentials automatically.
+
+## Visual evidence (genuine captures)
+
+- SOC Operations Dashboard (P01): https://github.com/JeshurunMwinikunsagiWanye101/mirage-soc-monitoring-lab/blob/main/docs/screenshots/soc-dashboard.png
+- Forensic Case Report (P03): https://github.com/JeshurunMwinikunsagiWanye101/mirage-digital-forensics-workbench/blob/main/docs/screenshots/case-report.png
+
+Other projects demonstrate via reproducible demo transcripts and generated reports linked in their READMEs (no fabricated imagery).
+
+## Security & ethical scope
+
+All ten projects use synthetic or authorised-local-lab data only. No real credentials, customer data, malware, credential harvesting, or unauthorised scanning exists in any repository. Each project documents its security controls and limitations (`docs/SECURITY.md`, `docs/LIMITATIONS.md`).
+
+## Contact
+
+- GitHub: https://github.com/JeshurunMwinikunsagiWanye101
+- No public email is listed here; please reach out via GitHub.
 
 ---
 *Mirage — built as a verifiable demonstration of practical cybersecurity engineering. Certificate: awaiting NextPath Ghana issuance.*
