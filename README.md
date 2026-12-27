@@ -23,9 +23,10 @@ This repository is the front door to a ten-project, hands-on cybersecurity portf
 
 ## Verification status (honest summary)
 
-- **251 automated tests passed** across the ten projects (1 platform-privilege skip in P03), executed during the final master verification — see the master verification table in the programme report.
+- **269 automated tests passed** across the ten projects (1 platform-privilege skip in P03), re-verified after the post-audit remediation merges (2026-12-27) — see the programme's `POST_MERGE_TEST_RESULTS.md`.
 - **P02** passed a fully independent QA review. For the other nine, QA was performed by the portfolio director in a separate verification pass after each build because the platform's subagent capacity was exhausted mid-programme; this limitation is disclosed in every `qa/QA_REPORT.md` rather than concealed.
-- **P04** local pipeline verdict is `PASS_WITH_SKIPS`: container build/Trivy stages could not run in the authoring environment (Docker daemon down, Trivy absent) and are recorded as NOT_EXECUTED locally; they execute in GitHub Actions.
+- **Post-audit remediation merged (2026-12-27):** SEC-01/SEC-02 (no default credentials, expiring sessions, login throttling) merged into P05–P10 and SEC-03/SEC-05 (script lint, Compose localhost scoping) into P01–P03 via reviewed merge commits. Remaining documented limitations: per-process login throttling (single-node lab scope), demo-script Bandit LOWs (lab tooling only), P01 Docker runtime unverified (no daemon).
+- **P04** local pipeline verdict is `PASS_WITH_SKIPS`: container build/Trivy stages could not run in the authoring environment (Docker daemon down, Trivy absent) and are recorded as NOT_EXECUTED locally; they execute in GitHub Actions (green).
 - All data is synthetic or authorised-local-lab only. No real credentials, customer data, or third-party systems were touched.
 
 ## Technology stack (portfolio-wide)
