@@ -23,7 +23,7 @@ This repository is the front door to a ten-project, hands-on cybersecurity portf
 
 ## Verification status (honest summary)
 
-- **269 automated tests passed** across the ten projects (1 platform-privilege skip in P03), re-verified after the post-audit remediation merges (2026-12-27) — see the programme's `POST_MERGE_TEST_RESULTS.md`.
+- **270 automated tests passed, 0 skipped, 0 failed** across the ten projects — re-verified on final `main` branches after the zero-skip completion cycle (2026-12-27), including a full CI run per repository. The former P03 symlink test now executes on every platform (real symlink; unprivileged-Windows junction fallback).
 - **P02** passed a fully independent QA review. For the other nine, QA was performed by the portfolio director in a separate verification pass after each build because the platform's subagent capacity was exhausted mid-programme; this limitation is disclosed in every `qa/QA_REPORT.md` rather than concealed.
 - **Post-audit remediation merged (2026-12-27):** SEC-01/SEC-02 (no default credentials, expiring sessions, login throttling) merged into P05–P10 and SEC-03/SEC-05 (script lint, Compose localhost scoping) into P01–P03 via reviewed merge commits. Remaining documented limitations: per-process login throttling (single-node lab scope), demo-script Bandit LOWs (lab tooling only), P01 Docker runtime unverified (no daemon).
 - **P04** local pipeline verdict is `PASS_WITH_SKIPS`: container build/Trivy stages could not run in the authoring environment (Docker daemon down, Trivy absent) and are recorded as NOT_EXECUTED locally; they execute in GitHub Actions (green).
@@ -51,8 +51,14 @@ Web projects (P05–P10) require the three `<PREFIX>_PASSWORD` environment varia
 
 - SOC Operations Dashboard (P01): https://github.com/JeshurunMwinikunsagiWanye101/mirage-soc-monitoring-lab/blob/main/docs/screenshots/soc-dashboard.png
 - Forensic Case Report (P03): https://github.com/JeshurunMwinikunsagiWanye101/mirage-digital-forensics-workbench/blob/main/docs/screenshots/case-report.png
+- Incident Response Dashboard (P05): https://github.com/JeshurunMwinikunsagiWanye101/mirage-incident-response-platform/blob/main/docs/screenshots/dashboard.png
+- OWASP Workbench Dashboard (P06): https://github.com/JeshurunMwinikunsagiWanye101/mirage-owasp-assessment-platform/blob/main/docs/screenshots/dashboard.png
+- Cloud Posture Dashboard (P07): https://github.com/JeshurunMwinikunsagiWanye101/mirage-cloud-security-monitor/blob/main/docs/screenshots/dashboard.png
+- Fintech Monitoring Dashboard (P08): https://github.com/JeshurunMwinikunsagiWanye101/mirage-ghana-fintech-security/blob/main/docs/screenshots/dashboard.png
+- GRC Dashboard (P09): https://github.com/JeshurunMwinikunsagiWanye101/mirage-cybersecurity-grc-platform/blob/main/docs/screenshots/dashboard.png
+- Phishing Analysis Dashboard (P10): https://github.com/JeshurunMwinikunsagiWanye101/mirage-phishing-analysis-platform/blob/main/docs/screenshots/dashboard.png
 
-Other projects demonstrate via reproducible demo transcripts and generated reports linked in their READMEs (no fabricated imagery).
+All captures are genuine screenshots of the running applications seeded with bundled synthetic data. P02 (CLI) and P04 (CI pipeline) demonstrate via transcripts/reports and live Actions runs instead.
 
 ## Security & ethical scope
 
