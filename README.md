@@ -4,7 +4,7 @@
 
 Cyber Security student at the University of Mines and Technology (UMaT), Ghana. Completed cybersecurity practical labs; **awaiting NextPath Ghana certification** (not yet awarded — stated honestly wherever credentials are mentioned).
 
-This repository is the front door to a ten-project, hands-on cybersecurity portfolio. Every project is a real, runnable application with automated tests that were actually executed, synthetic/authorised-lab data only, professional documentation, reproducible demonstrations, and an independent review trail (`qa/QA_REPORT.md` in each repository).
+This repository is the front door to a ten-project, hands-on cybersecurity portfolio. Every project is a real, runnable application with automated tests that were actually executed, synthetic/authorised-lab data only, professional documentation, reproducible demonstrations, and a QA record (`qa/QA_REPORT.md` in each repository).
 
 ## Project directory
 
@@ -24,8 +24,8 @@ This repository is the front door to a ten-project, hands-on cybersecurity portf
 ## Verification status (honest summary)
 
 - **270 automated tests passed, 0 skipped, 0 failed** across the ten projects — re-verified on final `main` branches after the zero-skip completion cycle (2026-12-27), including a full CI run per repository. The former P03 symlink test now executes on every platform (real symlink; unprivileged-Windows junction fallback).
-- **P02** passed a fully independent QA review. For the other nine, QA was performed by the portfolio director in a separate verification pass after each build because the platform's subagent capacity was exhausted mid-programme; this limitation is disclosed in every `qa/QA_REPORT.md` rather than concealed.
-- **Post-audit remediation merged (2026-12-27):** SEC-01/SEC-02 (no default credentials, expiring sessions, login throttling) merged into P05–P10 and SEC-03/SEC-05 (script lint, Compose localhost scoping) into P01–P03 via reviewed merge commits. Remaining documented limitations: per-process login throttling (single-node lab scope), demo-script Bandit LOWs (lab tooling only), P01 Docker runtime unverified (no daemon).
+- **Review:** these projects were built with AI coding assistance. P02 had a separate AI-agent QA review. The other nine were re-checked in the main AI session, so they have not had an independent review. Details are in each `qa/QA_REPORT.md`.
+- **Post-audit remediation merged (2026-12-27):** SEC-01/SEC-02 (no default credentials, expiring sessions, login throttling) merged into P05–P10 and SEC-03/SEC-05 (script lint, Compose localhost scoping) into P01–P03 via reviewed merge commits. Remaining documented limitations: per-process login throttling (single-node lab scope), demo-script Bandit LOWs (lab tooling only), P01 API container build and run verified in Docker; its optional Wazuh stack does not start (indexer certificate permission error).
 - **P04** local pipeline verdict is `PASS_WITH_SKIPS`: container build/Trivy stages could not run in the authoring environment (Docker daemon down, Trivy absent) and are recorded as NOT_EXECUTED locally; they execute in GitHub Actions (green).
 - All data is synthetic or authorised-local-lab only. No real credentials, customer data, or third-party systems were touched.
 
